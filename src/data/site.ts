@@ -104,6 +104,16 @@ export const services: Service[] = [
     price: { label: 'Free Inspection', note: 'Written findings & quote' },
     features: ['Drywood & subterranean termites', 'Localized wood treatments', 'Written findings & quote', 'Licensed by the CA SPCB'],
   },
+  {
+    slug: 'cockroach-control',
+    href: '/cockroach-control/',
+    name: 'Cockroach Control',
+    tagline: 'Houses, apartments, and businesses',
+    summary: 'A free inspection for cockroaches in Los Angeles houses, individual apartment units, and businesses such as cafes, restaurants, and offices.',
+    icon: 'bug',
+    price: { label: 'Free Inspection', note: 'Quote before any treatment' },
+    features: ['Kitchen, bath, and plumbing inspection', 'Individual apartment units', 'Cafes, restaurants, and offices', 'Quote before any treatment'],
+  },
 ];
 
 export type City = {
