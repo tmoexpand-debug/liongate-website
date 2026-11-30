@@ -12,7 +12,7 @@ interface Props {
 const { exclude, heading = 'Explore our services', eyebrow = 'What we do', suffix } = Astro.props;
 const excluded = ([] as string[]).concat(exclude ?? []);
 const list = services.filter((s) => !excluded.includes(s.slug));
-const cols = list.length >= 5 ? 'lg:grid-cols-3 xl:grid-cols-5' : list.length === 4 ? 'lg:grid-cols-4' : 'lg:grid-cols-3';
+const cols = list.length % 3 === 0 ? 'lg:grid-cols-3' : list.length >= 5 ? 'lg:grid-cols-3 xl:grid-cols-5' : list.length === 4 ? 'lg:grid-cols-4' : 'lg:grid-cols-3';
 ---
 <section class="py-20 px-4">
   <div class="container-site">

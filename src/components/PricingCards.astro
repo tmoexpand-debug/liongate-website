@@ -16,7 +16,7 @@ const Tag = asH1 ? 'h1' : 'h2';
       <Tag class={asH1 ? 'h-display text-brand-dark' : 'h-section'}>{heading}</Tag>
       <p class="lead mt-4 max-w-2xl mx-auto">Every home is different. Your exact price depends on the size of your property and the pest problem — we'll confirm it before any work starts.</p>
     </div>
-    <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
+    <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
       {services.map((s, i) => (
         <div class={`card p-6 flex flex-col ${i === 0 ? 'ring-2 ring-brand-medium relative' : ''}`}>
           {i === 0 && <span class="absolute -top-3 left-8 bg-brand-medium text-white text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full">Most popular</span>}
