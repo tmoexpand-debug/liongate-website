@@ -1,0 +1,246 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHero from '../components/PageHero.astro';
+import ProcessSteps from '../components/ProcessSteps.astro';
+import FaqList from '../components/FaqList.astro';
+import ServiceCards from '../components/ServiceCards.astro';
+import { business, cities, faqSchema, serviceSchema, smsHref, type Service } from '../data/site';
+
+// Not added to the services catalog. PriceBadge prints "Free inspection"
+// whenever a service has no dollar amount, and this visit is not published as free.
+const service: Service = {
+  slug: 'cockroach-control',
+  href: '/cockroach-control/',
+  name: 'Cockroach Control',
+  tagline: 'Kitchens, baths, and shared walls',
+  summary: 'Cockroach inspection and treatment for Los Angeles and San Fernando Valley homes, quoted before any work begins.',
+  icon: 'bug',
+  price: { label: 'Quote before treatment', note: 'Not covered by the satisfaction guarantee' },
+  features: [
+    'Kitchen, bath, and plumbing inspection',
+    'German, American, and Oriental cockroaches',
+    'Findings explained before treatment',
+    'Quote before any work begins',
+  ],
+};
+
+const local = [
+  {
+    title: 'Shared walls and pipes',
+    text: 'German cockroaches are the small tan ones in kitchens and bathrooms. In older apartments they travel on plumbing and through wall voids, so they do not stay in one unit. Hollywood flats, Brand Boulevard in Glendale, Westwood corridors, and Mid-City duplexes are where that shows up. Spraying one kitchen and leaving the wall alone does not finish it.',
+  },
+  {
+    title: 'Heat looking for water',
+    text: 'San Fernando Valley summers regularly pass 100°F. Cockroaches in a meter box, a block wall, or mulch against the slab move toward cooler water inside. A slow leak, a sweating pipe, or a pet bowl left out overnight is enough. Sherman Oaks, Van Nuys, North Hollywood, and Burbank houses see this when the yard bakes and the kitchen stays damp.',
+  },
+  {
+    title: 'Drains and damp voids',
+    text: 'American cockroaches are the large reddish-brown ones from sewers, floor drains, and utility rooms. Santa Monica and other coastal neighborhoods stay mild and moist, so they do not pause for winter. Oriental cockroaches are darker and prefer a crawl space, a yard drain, or the gap under a porch.',
+  },
+];
+
+const species = [
+  {
+    name: 'German cockroaches',
+    lives: 'Almost always indoors, in warm cracks near food and water: cabinet hinges, the refrigerator motor, the void behind a dishwasher.',
+    look: 'Adults are about half an inch long, light brown, with two dark stripes behind the head. You usually see them when a light comes on at night. They rarely fly.',
+  },
+  {
+    name: 'American cockroaches',
+    lives: 'Sewers, storm drains, boiler rooms, and mulch. They come inside through floor drains, door gaps, and utility openings.',
+    look: 'Adults are about an inch and a half, reddish brown, with a pale band behind the head. On a warm night they can glide a short distance.',
+  },
+  {
+    name: 'Oriental cockroaches',
+    lives: 'Cool, damp places at or below ground level: crawl spaces, area drains, water-meter boxes, and soil under a raised foundation.',
+    look: 'Dark brown to black, about an inch long, and slower than the other two. Females have short wing pads and do not fly. People sometimes call them water bugs.',
+  },
+];
+
+const signs = [
+  'Pepper-like specks in drawers, cabinet corners, and along the hinge side of a door',
+  'Dark smear marks where a pipe meets a humid wall',
+  'Purse-shaped egg cases tucked into cracks or stuck behind a drawer',
+  'A musty, oily odor when there are a lot of them',
+  'Shed skins near the appliance they are living behind',
+  'Live insects that scatter when the kitchen or bathroom light comes on',
+];
+
+const avoid = [
+  {
+    title: 'Skip the bug bomb',
+    text: 'Total-release foggers rarely reach the crack where cockroaches hide, and the spray can push them into new rooms or the unit next door. Do not fog the kitchen while you wait.',
+  },
+  {
+    title: 'Do not treat only what you see',
+    text: 'The insects on the counter are a small part of the group. Eggs tucked into a hinge can hatch after those adults are gone. Wiping the counter helps. It does not replace finding where they hide.',
+  },
+  {
+    title: 'Leave the cardboard where it is',
+    text: 'Cockroaches ride in on grocery boxes, used appliances, and furniture. Carrying a box through the house, or stacking cardboard against the refrigerator, gives them a new place to live. Leave it until someone has looked.',
+  },
+];
+
+const steps = [
+  {
+    title: 'Call or text',
+    text: `Reach us at ${business.phone}. Say whether you are seeing small tan roaches in a cabinet or large dark ones near a drain, and whether the property is a house, a condo, an apartment, or a ground-floor business.`,
+  },
+  {
+    title: 'Look where they hide',
+    text: 'We check the kitchen, the bathroom, and the gaps around appliances, plumbing, and drains — the places these insects spend the day — and we tell you what we found.',
+  },
+  {
+    title: 'Quote, then treat',
+    text: 'You get a quote before treatment starts. Work focuses on where they hide, and on food and water. A follow-up matters because eggs can hatch after the adults you saw are gone.',
+  },
+];
+
+const faqs = [
+  {
+    q: 'Is cockroach control part of general pest control?',
+    a: 'General pest plans on this site list cockroaches among the pests a recurring visit can address. A heavy problem in a kitchen, a bathroom, or a building with shared walls is quoted on its own before any treatment starts. The satisfaction guarantee described in our terms does not cover cockroaches.',
+  },
+  {
+    q: 'Which cockroaches are common in Los Angeles?',
+    a: 'Three species account for most indoor calls here. German cockroaches are the small tan ones in kitchens and baths, especially in apartments. American cockroaches are the large reddish-brown ones from sewers and drains, including near the coast. Oriental cockroaches are the dark, slower ones in cool damp voids such as crawl spaces and yard drains. A photo of the insect, next to a coin if you can, helps tell them apart.',
+  },
+  {
+    q: 'What are the signs of cockroaches?',
+    a: 'Look for pepper-like specks in drawers and cabinet corners, dark smears where a pipe meets the wall, purse-shaped egg cases in cracks, shed skins near appliances, and a musty odor when there are many of them. Live insects usually show when a light comes on at night. Seeing them in the open during the day often means the hiding place is crowded.',
+  },
+  {
+    q: 'Can a clean home still get cockroaches?',
+    a: 'Yes. German cockroaches move between units on shared plumbing, and American cockroaches come up from drains. A wiped counter does not close a wall void or a floor drain. Food left out, a leak, and cardboard against an appliance make a small problem larger. They are not proof that the home is dirty.',
+  },
+  {
+    q: 'How do I schedule cockroach service?',
+    a: `Call or text ${business.phone} and describe what you are seeing, the room, and the time of day. After a look at the kitchen, bathroom, and nearby hiding places, we explain the findings and quote the work before treatment starts. If you rent, say so. Access to the unit, and sometimes to the other side of a shared wall, changes what can be done.`,
+  },
+];
+---
+
+<Layout title="Cockroach Control in Los Angeles" description="Cockroach control for Los Angeles and San Fernando Valley homes. German, American, and Oriental roaches, the signs, and a visit quoted before treatment." schema={[serviceSchema(service, cities.map((c) => c.name)), faqSchema(faqs)]}>
+
+  <PageHero
+    eyebrow="Los Angeles Cockroach Control"
+    title="Cockroach Control"
+    subtitle="Cockroaches follow food, water, and a warm gap. In Los Angeles and the San Fernando Valley they stay active all year. We look where they hide and quote the work before any treatment starts."
+    crumbs={[{ label: 'Home', href: '/' }, { label: 'Services', href: '/services/' }, { label: 'Cockroach Control' }]}
+  />
+
+  <section class="py-20 px-4">
+    <div class="container-site">
+      <div class="max-w-3xl mx-auto text-center mb-12">
+        <p class="eyebrow mb-3">Los Angeles and the Valley</p>
+        <h2 class="h-section">Why cockroaches show up in local homes</h2>
+        <p class="lead mt-4">A cockroach problem in Los Angeles is usually a route, not a messy kitchen. Mild winters never shut them down. Shared plumbing, a damp void, or a box carried in is enough. Valley heat just makes the indoor water more attractive.</p>
+      </div>
+      <div class="grid gap-6 md:grid-cols-3">
+        {local.map((item) => (
+          <div class="card p-8">
+            <h3 class="text-lg font-extrabold text-brand-dark mb-2">{item.title}</h3>
+            <p class="text-gray-600 leading-relaxed">{item.text}</p>
+          </div>
+        ))}
+      </div>
+      <p class="text-center text-gray-600 mt-10 max-w-2xl mx-auto">
+        Apartment kitchens along Brand are part of
+        <a href="/pest-control/glendale/" class="font-bold text-brand-medium hover:text-brand-dark">pest control in Glendale</a>.
+        Houses on the Valley floor are covered on
+        <a href="/pest-control/burbank/" class="font-bold text-brand-medium hover:text-brand-dark">pest control in Burbank</a>
+        and the
+        <a href="/service-areas/san-fernando-valley/" class="font-bold text-brand-medium hover:text-brand-dark">San Fernando Valley service area</a>.
+        Coastal drains are discussed with
+        <a href="/service-areas/santa-monica/" class="font-bold text-brand-medium hover:text-brand-dark">Santa Monica</a>.
+      </p>
+    </div>
+  </section>
+
+  <section class="py-20 px-4 bg-brand-light">
+    <div class="container-site">
+      <div class="text-center mb-12">
+        <p class="eyebrow mb-3">Know which one</p>
+        <h2 class="h-section">Three cockroaches, three different hiding places</h2>
+        <p class="lead mt-4 max-w-2xl mx-auto">The visit starts with the species. A German cockroach behind the refrigerator is not the insect that walked up a floor drain, and the two do not respond to the same housekeeping.</p>
+      </div>
+      <div class="grid gap-6 lg:grid-cols-3">
+        {species.map((item) => (
+          <div class="card p-8">
+            <h3 class="text-xl font-extrabold text-brand-dark mb-3">{item.name}</h3>
+            <p class="text-gray-600 leading-relaxed mb-4"><strong class="text-brand-body">Where they live:</strong> {item.lives}</p>
+            <p class="text-gray-600 leading-relaxed"><strong class="text-brand-body">What they look like:</strong> {item.look}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="py-20 px-4">
+    <div class="container-site">
+      <div class="text-center mb-12">
+        <p class="eyebrow mb-3">Check the kitchen</p>
+        <h2 class="h-section">Signs of cockroaches</h2>
+        <p class="lead mt-4 max-w-2xl mx-auto">Open the cabinet under the sink and look at the hinge side, the back of the drawer, and the gap beside the refrigerator. A photo of the insect or the specks helps us tell you what you are looking at.</p>
+      </div>
+      <ul class="grid gap-4 sm:grid-cols-2 max-w-4xl mx-auto">
+        {signs.map((sign) => (
+          <li class="card p-5 flex gap-3 text-gray-700 font-semibold">
+            <span class="text-brand-medium font-bold">✓</span>
+            {sign}
+          </li>
+        ))}
+      </ul>
+      <p class="text-center mt-8">
+        <a href={smsHref('Hi, I think I might have cockroaches. Sending a photo.')} class="font-bold text-brand-medium hover:text-brand-dark">Text a photo to {business.phone} →</a>
+      </p>
+      <p class="text-center text-gray-600 mt-6 max-w-2xl mx-auto">
+        While you wait, seal open food, take the trash out, and keep cardboard off the floor by the refrigerator. In a multi-unit building, tell the manager. One kitchen rarely stays clear if the next unit is the source. A cafe or office on the other side of that wall can feed the apartments. Say so when you call.
+      </p>
+    </div>
+  </section>
+
+  <section class="py-20 px-4 bg-brand-light">
+    <div class="container-site">
+      <div class="text-center mb-12">
+        <p class="eyebrow mb-3">While you wait</p>
+        <h2 class="h-section">What not to do first</h2>
+      </div>
+      <div class="grid gap-6 md:grid-cols-3">
+        {avoid.map((item) => (
+          <div class="card p-8">
+            <h3 class="text-lg font-extrabold text-brand-dark mb-2">{item.title}</h3>
+            <p class="text-gray-600 leading-relaxed">{item.text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <ProcessSteps heading="How cockroach service works" steps={steps} />
+
+  <section class="py-16 px-4">
+    <div class="container-site text-center max-w-3xl">
+      <h2 class="h-section mb-4">Schedule a cockroach visit</h2>
+      <p class="lead mb-8">
+        Call <a href={business.phoneHref} class="font-bold text-brand-medium hover:text-brand-dark">{business.phone}</a>
+        {' '}or use the <a href="/contact/" class="font-bold text-brand-medium hover:text-brand-dark">contact page</a>.
+        We serve homes in Los Angeles and the San Fernando Valley. See
+        <a href="/service-areas/los-angeles/" class="font-bold text-brand-medium hover:text-brand-dark">Los Angeles</a>
+        {' '}and the full <a href="/service-areas/" class="font-bold text-brand-medium hover:text-brand-dark">service areas</a> list.
+        Scratching overhead is <a href="/rodent-control/" class="font-bold text-brand-medium hover:text-brand-dark">rodent control</a>.
+        Bites in the bed are <a href="/bed-bug-control/" class="font-bold text-brand-medium hover:text-brand-dark">bed bug control</a>.
+        Pellets or mud tubes are <a href="/termite-control/" class="font-bold text-brand-medium hover:text-brand-dark">termite control</a>.
+        <a href="/pest-control/" class="font-bold text-brand-medium hover:text-brand-dark">General pest control</a> is not a substitute for a quoted cockroach visit when the kitchen is active.
+      </p>
+      <div class="flex flex-col sm:flex-row gap-3 justify-center">
+        <a href={business.phoneHref} class="btn-primary !py-4 !px-8 text-lg">Call {business.phone}</a>
+        <a href="/contact/" class="btn-outline !py-4 !px-8 text-lg">Contact Lion Gate</a>
+      </div>
+    </div>
+  </section>
+
+  <FaqList faqs={faqs} heading="Cockroach questions" bg="bg-brand-light" />
+
+  <ServiceCards heading="Explore our other services" />
+</Layout>
