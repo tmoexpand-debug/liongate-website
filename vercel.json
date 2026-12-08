@@ -23,6 +23,16 @@
       "source": "/service-areas/glendale/",
       "destination": "/pest-control/glendale/",
       "permanent": true
+    },
+    {
+      "source": "/service-areas/pasadena",
+      "destination": "/pest-control/pasadena/",
+      "permanent": true
+    },
+    {
+      "source": "/service-areas/pasadena/",
+      "destination": "/pest-control/pasadena/",
+      "permanent": true
     }
   ]
 }

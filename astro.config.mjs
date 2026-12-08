@@ -31,6 +31,10 @@ export default defineConfig({
       status: 301,
       destination: '/pest-control/glendale/',
     },
+    '/service-areas/pasadena': {
+      status: 301,
+      destination: '/pest-control/pasadena/',
+    },
   },
   integrations: [
     tailwind(),
@@ -38,7 +42,8 @@ export default defineConfig({
       filter: (page) =>
         !page.includes('/lp/') &&
         !page.includes('/service-areas/burbank') &&
-        !page.includes('/service-areas/glendale'),
+        !page.includes('/service-areas/glendale') &&
+        !page.includes('/service-areas/pasadena'),
     }),
     sitemapXmlAlias(),
   ],

@@ -69,6 +69,6 @@ Downtown Glendale is Brand Boulevard and the apartments around it. Those calls a
 
 ## Book a visit
 
-Tell us the pest, where you are seeing it, and whether the property is a house, a canyon lot, or a multi-unit building. That points the conversation to [pest control](/pest-control/), [rodent control](/rodent-control/), or a [termite inspection](/termite-control/). You can send the same note through the [contact](/contact/) page. Nearby: [La Cañada Flintridge](/service-areas/la-canada-flintridge/) and [Pasadena](/service-areas/pasadena/).
+Tell us the pest, where you are seeing it, and whether the property is a house, a canyon lot, or a multi-unit building. That points the conversation to [pest control](/pest-control/), [rodent control](/rodent-control/), or a [termite inspection](/termite-control/). You can send the same note through the [contact](/contact/) page. Nearby: [La Cañada Flintridge](/service-areas/la-canada-flintridge/) and [Pasadena](/pest-control/pasadena/).
 
 [Call (818) 353-4800](tel:+18183534800) to talk through a Glendale problem. The technician looks for the pest, what is feeding or sheltering it, and how it is getting in, then explains that before any work starts.

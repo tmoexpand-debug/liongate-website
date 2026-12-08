@@ -297,7 +297,7 @@ export const cities: City[] = [
 ];
 
 // Long-form pages in src/content/locations/ render at /pest-control/[city]/.
-const locationSlugs = new Set(['burbank', 'glendale']);
+const locationSlugs = new Set(['burbank', 'glendale', 'pasadena']);
 
 export const cityHref = (c: City) =>
   locationSlugs.has(c.slug) ? `/pest-control/${c.slug}/` : `/service-areas/${c.slug}/`;
