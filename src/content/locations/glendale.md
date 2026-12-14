@@ -45,6 +45,8 @@ Argentine ants are the small dark ants that trail along foundations, sinks, and 
 
 Black widows are a common garage spider in this part of Los Angeles County. They sit in stored boxes, under decks, in block-wall weep holes, and in closed sheds. A bite is a medical concern.
 
+Small droppings in those same boxes are a different animal. In December, when holiday bins come down, that sign is more often a house mouse living in the garage. See [mice in the garage in a Los Angeles winter](/blog/mice-in-garage-winter-los-angeles/).
+
 Drywood termites live in the wood they eat. Look for hard pellets under a pinpoint hole in a beam, window, fence, or garage header. Rossmoyne, Adams Hill, and Verdugo Woodlands have many older wood-frame houses, so name those pellets when you call. On a slope, soil against the foundation is where subterranean termites build mud tubes. They are a different insect. A general pest visit is not a termite inspection. If you find pellets, wings, or tubes, say so. We identify what is there before recommending any work. See [drywood vs. subterranean termites](/blog/drywood-vs-subterranean-termites/).
 
 German cockroaches show up in apartments and can move between kitchens on shared plumbing. That fits Brand Boulevard more than a house in the hills. The signs, and how a visit is quoted, are on our [cockroach control](/cockroach-control/) page. Describe the room and the time of day if you are not sure which pest it is.
