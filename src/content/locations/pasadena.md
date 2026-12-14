@@ -44,6 +44,8 @@ Argentine ants are the small dark ants along a foundation, a sink, or a pet bowl
 
 Black widows sit in garages, stored boxes, under decks, and closed sheds in this part of Los Angeles County. A bite is a medical concern. One spider is not proof every garage has them.
 
+Small droppings in the boxes are a different clue. In December, when those bins come down, the animal is more often a house mouse in the garage. See [mice in the garage in a Los Angeles winter](/blog/mice-in-garage-winter-los-angeles/).
+
 German cockroaches live in kitchens and bathrooms and can move between apartments on shared plumbing. That fits older buildings around Old Pasadena more than a bungalow on a quiet street. How the visit is quoted is on the [cockroach control](/cockroach-control/) page.
 
 Bed bugs are not a yard pest. The usual way in is luggage on the bed or a used sofa or mattress. Marks on the sheets are a separate [bed bug control](/bed-bug-control/) visit. Day-biting mosquitoes, often called ankle biters, use saucers, buckets, and clogged gutters in the shade. Irrigated lots under a canopy give them that. The yard visit is [mosquito control](/mosquito-control/).
