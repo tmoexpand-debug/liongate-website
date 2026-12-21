@@ -1,0 +1,271 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHero from '../components/PageHero.astro';
+import ProcessSteps from '../components/ProcessSteps.astro';
+import FaqList from '../components/FaqList.astro';
+import ServiceCards from '../components/ServiceCards.astro';
+import { business, cities, faqSchema, serviceSchema, smsHref, type Service } from '../data/site';
+
+// Kept off the services catalog. ServiceCards lays six cards out as two
+// rows of three; a seventh card breaks that grid. Routine ants are already
+// part of general pest control, which is listed there.
+const service: Service = {
+  slug: 'ant-control',
+  href: '/ant-control/',
+  name: 'Ant Control',
+  tagline: 'Routine visits for trail ants',
+  summary:
+    'Ant control for Los Angeles and San Fernando Valley homes and businesses. Argentine ants on a routine visit. Carpenter ants are excluded from the guarantee.',
+  icon: 'bug',
+  price: { label: 'Routine pest visit', note: 'Starting prices are on the pricing page' },
+  features: [
+    'Argentine ants and other trail ants',
+    'Trail followed inside and outside',
+    'Price confirmed before treatment',
+    'Carpenter ants excluded from the guarantee',
+  ],
+};
+
+const local = [
+  {
+    title: 'Heat looking for water',
+    text: 'San Fernando Valley summers regularly pass 100°F. Argentine ants nest in shallow, moist spots — mulch, a potted plant, an irrigation box — and move to the sink, a pet bowl, or a dripping hose bib when the yard bakes. Sherman Oaks, Van Nuys, North Hollywood, and Burbank houses see the long trail along the slab.',
+  },
+  {
+    title: 'Rain and daily irrigation',
+    text: 'The same ants come inside after a storm, or when sprinklers run every morning. Water floods the shallow nests and the colony follows the foundation, a weep screed, or a pipe entry. Mature, watered yards in Pasadena and the Glendale canyons keep that pressure up.',
+  },
+  {
+    title: 'Shared walls and kitchens',
+    text: 'In apartments the trail often uses a pipe, not the front door. One kitchen can feed a line that continues into the next unit. That shows up along Brand Boulevard in Glendale, in Hollywood flats, and in Westwood corridors. A cafe, a restaurant, or an office kitchen can have the same line.',
+  },
+];
+
+const species = [
+  {
+    name: 'Argentine ants',
+    lives: 'The usual indoor ant in Los Angeles and the Valley. Many queens, many shallow nests, sometimes across more than one yard. They trail in for water and sweets when it is hot, after rain, or where irrigation keeps the soil damp.',
+    look: 'Workers are small and dark brown, a little under an eighth of an inch, with no stinger. The trail is dense and it returns to the same crack. A store-bought repellent spray often kills only the ants you can see and can split the colony into new nests.',
+  },
+  {
+    name: 'Carpenter ants',
+    lives: 'Less common here than Argentine ants. They nest in damp or hollow wood: a leaky eave, firewood against the house, a rotting stump, a window frame that stays wet. They excavate galleries. They do not eat the wood.',
+    look: 'Much larger, often a quarter inch or more, black or black with a reddish middle. The debris looks like coarse pencil shavings, sometimes mixed with insect parts — not the sand-like pellets drywood termites leave. Carpenter ants are not covered by the satisfaction guarantee.',
+  },
+  {
+    name: 'Odorous house ants',
+    lives: 'Small ants that nest in wall voids, under floors, and in moist debris. Argentine ants dominate most Southern California yards, so these are the ones to suspect when the trail is indoors and crushing an ant smells sweet and rotten.',
+    look: 'Brown to black, and close in size to Argentine ants. The rotten-coconut smell when one is crushed is the practical way to separate them. A photo next to a coin helps.',
+  },
+  {
+    name: 'Pavement and pharaoh ants',
+    lives: 'Pavement ants nest under sidewalks, driveways, and the slab, and they push soil out of the cracks. Pharaoh ants are an indoor ant in warm voids near food and water — apartment kitchens and food-service rooms more than the yard.',
+    look: 'Pavement ants are small and dark. Pharaoh ants are tinier and pale yellow to light brown, with a darker abdomen. Repellent sprays can split a pharaoh ant colony into new nests, the same failure mode as with Argentine ants.',
+  },
+];
+
+const signs = [
+  'A steady trail on a counter, a baseboard, a window track, or the back of the sink',
+  'The same crack active again the day after the counter was wiped',
+  'Ants at a pet bowl, a trash can, or a dripping faucet',
+  'Small piles of soil in sidewalk cracks or along the garage slab',
+  'A rotten-coconut smell when one of the small ants is crushed',
+  'Coarse wood shavings and a large black ant near damp wood',
+];
+
+const avoid = [
+  {
+    title: 'Skip the repellent spray',
+    text: 'Most store sprays kill on contact and the ants avoid the residue. On Argentine ants, and on pharaoh ants, the workers you miss can bud — the colony splits and starts new nests. The trail in the kitchen often gets wider, not shorter.',
+  },
+  {
+    title: 'Do not treat only the counter',
+    text: 'The ants on the tile are a foraging line. For Argentine ants the nests are usually outside, in mulch or a valve box, and the line may continue into the next yard. Wiping the counter removes the ants you see that hour.',
+  },
+  {
+    title: 'Pull mulch and firewood back',
+    text: 'Mulch piled on the stucco holds the moisture the colony is using. Firewood stacked against the wall is a place carpenter ants use. Pull both back a foot or so while you wait, and fix a dripping hose bib if you can do it safely.',
+  },
+];
+
+const steps = [
+  {
+    title: 'Call or text',
+    text: `Reach us at ${business.phone}. Say whether the ants are small and brown on a counter or large and black near wood, and whether the property is a house, an apartment unit, or a business kitchen. A photo next to a coin helps.`,
+  },
+  {
+    title: 'Follow the trail',
+    text: 'We look at where the line enters, the moisture around it, and which ant it is. For Argentine ants, treatment targets the colony those workers are feeding — usually outside — with a product they carry back, instead of a repellent spray on the counter that splits the colony. Carpenter ants in damp wood are a different finding.',
+  },
+  {
+    title: 'Confirm the price, then treat',
+    text: 'Routine ant work is a general pest visit. General pest control starts at $50 a month and premium at $70 a month. We confirm your price before any work begins. On a recurring plan, if a covered pest returns between scheduled visits, we come back and re-treat at no charge. Carpenter ants are not covered by that guarantee.',
+  },
+];
+
+const faqs = [
+  {
+    q: 'Are ants part of general pest control?',
+    a: 'Yes. Ants are handled on a routine visit. General pest control starts at $50 a month and premium pest control at $70 a month. The price on the site is a starting price for a typical home. Your price depends on the property, the pest problem, and how often we visit, and we confirm it before any work begins. There is no separate free ant inspection. Rodent and termite services are the visits that start with a free inspection.',
+  },
+  {
+    q: 'Why do store-bought sprays make Argentine ants worse?',
+    a: 'Argentine ants have many queens and many shallow nests, not one mound. A repellent spray kills the ants on the trail and can cause the rest to split, or bud, into new nests. Pharaoh ants indoors do the same thing. The line on the counter is not the colony. Wiping it up does not remove the nests outside.',
+  },
+  {
+    q: 'Which ants are common in Los Angeles?',
+    a: 'Argentine ants are the small dark brown ones, and they are the ant we see most in Los Angeles and the San Fernando Valley. They trail indoors during heat and after rain, looking for water and sweets. Odorous house ants are similar in size and smell like rotten coconut when crushed. Pavement ants nest in sidewalk cracks. Pharaoh ants are tiny, pale, and stay indoors. Carpenter ants are larger and nest in damp wood.',
+  },
+  {
+    q: 'Are carpenter ants covered by the satisfaction guarantee?',
+    a: 'No. On a recurring plan, if a covered pest returns between scheduled visits, we come back and re-treat at no additional charge, as long as the account is in good standing. Termites, carpenter ants, cockroaches, bed bugs, and fleas are not covered by that guarantee. General pest control still lists ants among the pests a routine visit addresses, and we confirm the price before any work begins. Termites are a separate service, and the termite inspection is free for homeowners.',
+  },
+  {
+    q: 'How do I schedule ant service?',
+    a: `Call or text ${business.phone}. Describe the ants, the room or the stretch of foundation, and the time of day. In most cases we can schedule a first visit within 24–48 hours. We treat houses, individual apartment units, and business kitchens such as cafes, restaurants, and offices in Los Angeles and the San Fernando Valley. We confirm the price before treatment starts.`,
+  },
+];
+
+const pageUrl = new URL('/ant-control/', Astro.site).href;
+const homeUrl = new URL('/', Astro.site).href;
+const servicesUrl = new URL('/services/', Astro.site).href;
+
+const breadcrumbLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: homeUrl },
+    { '@type': 'ListItem', position: 2, name: 'Services', item: servicesUrl },
+    { '@type': 'ListItem', position: 3, name: 'Ant Control', item: pageUrl },
+  ],
+};
+---
+
+<Layout title="Ant Control in Los Angeles" description="Ant control for Los Angeles and San Fernando Valley homes and businesses. Argentine ants on a routine visit. Carpenter ants are excluded from the guarantee." schema={[serviceSchema(service, cities.map((c) => c.name)), breadcrumbLd, faqSchema(faqs)]}>
+
+  <PageHero
+    eyebrow="Los Angeles Ant Control"
+    title="Ant Control"
+    subtitle="The small dark brown ants on a Los Angeles counter are usually Argentine ants. A routine pest visit is how we handle that trail. Carpenter ants, the large ones in damp wood, are not covered by the satisfaction guarantee."
+    crumbs={[{ label: 'Home', href: '/' }, { label: 'Services', href: '/services/' }, { label: 'Ant Control' }]}
+  />
+
+  <section class="py-20 px-4">
+    <div class="container-site">
+      <div class="max-w-3xl mx-auto text-center mb-12">
+        <p class="eyebrow mb-3">Los Angeles and the Valley</p>
+        <h2 class="h-section">Why ants show up here</h2>
+        <p class="lead mt-4">An ant problem in Los Angeles is usually a trail to water, not a dirty kitchen. Mild winters never clear Argentine ants, and Valley heat makes the indoor water more attractive. We treat houses, individual apartment units, and business kitchens such as cafes, restaurants, and offices.</p>
+      </div>
+      <div class="grid gap-6 md:grid-cols-3">
+        {local.map((item) => (
+          <div class="card p-8">
+            <h3 class="text-lg font-extrabold text-brand-dark mb-2">{item.title}</h3>
+            <p class="text-gray-600 leading-relaxed">{item.text}</p>
+          </div>
+        ))}
+      </div>
+      <p class="text-center text-gray-600 mt-10 max-w-2xl mx-auto">
+        Apartment kitchens along Brand are part of
+        <a href="/pest-control/glendale/" class="font-bold text-brand-medium hover:text-brand-dark">pest control in Glendale</a>.
+        Houses on the Valley floor are covered on
+        <a href="/pest-control/burbank/" class="font-bold text-brand-medium hover:text-brand-dark">pest control in Burbank</a>
+        and the
+        <a href="/service-areas/san-fernando-valley/" class="font-bold text-brand-medium hover:text-brand-dark">San Fernando Valley service area</a>.
+        Watered Craftsman lots are discussed with
+        <a href="/pest-control/pasadena/" class="font-bold text-brand-medium hover:text-brand-dark">pest control in Pasadena</a>.
+      </p>
+    </div>
+  </section>
+
+  <section class="py-20 px-4 bg-brand-light">
+    <div class="container-site">
+      <div class="text-center mb-12">
+        <p class="eyebrow mb-3">Know which one</p>
+        <h2 class="h-section">The ants we see in local kitchens and yards</h2>
+        <p class="lead mt-4 max-w-2xl mx-auto">Argentine ants are the ones in the long trail. The others matter because a spray that is wrong for the species, or a carpenter ant in the wood, is a different problem from the ant on the counter.</p>
+      </div>
+      <div class="grid gap-6 lg:grid-cols-2">
+        {species.map((item) => (
+          <div class="card p-8">
+            <h3 class="text-xl font-extrabold text-brand-dark mb-3">{item.name}</h3>
+            <p class="text-gray-600 leading-relaxed mb-4"><strong class="text-brand-body">Where they live:</strong> {item.lives}</p>
+            <p class="text-gray-600 leading-relaxed"><strong class="text-brand-body">What they look like:</strong> {item.look}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="py-20 px-4">
+    <div class="container-site">
+      <div class="text-center mb-12">
+        <p class="eyebrow mb-3">Check the trail</p>
+        <h2 class="h-section">Signs of an ant problem</h2>
+        <p class="lead mt-4 max-w-2xl mx-auto">Follow the line back as far as you can without spraying it. A photo of the ant, next to a coin, tells us more than a description of "little black bugs."</p>
+      </div>
+      <ul class="grid gap-4 sm:grid-cols-2 max-w-4xl mx-auto">
+        {signs.map((sign) => (
+          <li class="card p-5 flex gap-3 text-gray-700 font-semibold">
+            <span class="text-brand-medium font-bold">✓</span>
+            {sign}
+          </li>
+        ))}
+      </ul>
+      <p class="text-center mt-8">
+        <a href={smsHref('Hi, I think I might have ants. Sending a photo.')} class="font-bold text-brand-medium hover:text-brand-dark">Text a photo to {business.phone} →</a>
+      </p>
+      <p class="text-center text-gray-600 mt-6 max-w-2xl mx-auto">
+        While you wait, wipe up the food, take the trash out, and do not spray the trail. Winged insects at a window with a narrow waist are ants. A straight waist, shed wings, sand-like pellets, or mud tubes are termites — that visit is
+        <a href="/termite-control/" class="font-bold text-brand-medium hover:text-brand-dark">termite control</a>,
+        and the termite inspection is free for homeowners.
+      </p>
+    </div>
+  </section>
+
+  <section class="py-20 px-4 bg-brand-light">
+    <div class="container-site">
+      <div class="text-center mb-12">
+        <p class="eyebrow mb-3">While you wait</p>
+        <h2 class="h-section">What not to do first</h2>
+      </div>
+      <div class="grid gap-6 md:grid-cols-3">
+        {avoid.map((item) => (
+          <div class="card p-8">
+            <h3 class="text-lg font-extrabold text-brand-dark mb-2">{item.title}</h3>
+            <p class="text-gray-600 leading-relaxed">{item.text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <ProcessSteps heading="How ant service works" steps={steps} />
+
+  <section class="py-16 px-4">
+    <div class="container-site text-center max-w-3xl">
+      <h2 class="h-section mb-4">Schedule ant service</h2>
+      <p class="lead mb-8">
+        Call <a href={business.phoneHref} class="font-bold text-brand-medium hover:text-brand-dark">{business.phone}</a>
+        {' '}or use the <a href="/contact/" class="font-bold text-brand-medium hover:text-brand-dark">contact page</a>.
+        Routine ants are part of
+        <a href="/pest-control/" class="font-bold text-brand-medium hover:text-brand-dark">general pest control</a>.
+        Starting prices are on the
+        <a href="/pricing/" class="font-bold text-brand-medium hover:text-brand-dark">pricing page</a>:
+        general pest control at $50 a month and premium at $70 a month, confirmed before any work begins.
+        Roaches in the same kitchen are
+        <a href="/cockroach-control/" class="font-bold text-brand-medium hover:text-brand-dark">cockroach control</a>.
+        We serve Los Angeles and the San Fernando Valley, including the neighborhoods on our
+        <a href="/service-areas/" class="font-bold text-brand-medium hover:text-brand-dark">service areas</a> list.
+      </p>
+      <div class="flex flex-col sm:flex-row gap-3 justify-center">
+        <a href={business.phoneHref} class="btn-primary !py-4 !px-8 text-lg">Call {business.phone}</a>
+        <a href="/contact/" class="btn-outline !py-4 !px-8 text-lg">Contact Lion Gate</a>
+      </div>
+    </div>
+  </section>
+
+  <FaqList faqs={faqs} heading="Ant questions" bg="bg-brand-light" />
+
+  <ServiceCards heading="Explore our other services" />
+</Layout>
