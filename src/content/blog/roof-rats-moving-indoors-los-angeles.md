@@ -52,7 +52,7 @@ Walk the outside in daylight and look up.
 
 **The garage.** Rats pause behind a water heater or under stored boxes before they settle overhead. An open bag of seed makes that stop worth repeating.
 
-Brush makes the trip to the roof shorter. In Burbank that edge is the Verdugo side, which is why fall attic noise comes up on the [Burbank pest control](/pest-control/burbank/) page. A flat Valley lot with citrus can have the same problem. There the route is the tree.
+Brush makes the trip to the roof shorter. In Burbank that edge is the Verdugo side, which is why fall attic noise comes up on the [Burbank pest control](/pest-control/burbank/) page. A flat Valley lot with citrus can have the same problem. There the route is the tree. Hillside streets in [Sherman Oaks](/pest-control/sherman-oaks/), south of Ventura Boulevard, can put slope plantings on the same roof line.
 
 ## What is worth doing this weekend
 

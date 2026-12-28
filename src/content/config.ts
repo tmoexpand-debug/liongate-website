@@ -18,6 +18,7 @@ const blog = defineCollection({
 });
 
 // City pages: src/content/locations/burbank.md -> /pest-control/burbank/
+// sherman-oaks.md -> /pest-control/sherman-oaks/
 // Astro reserves `slug` on content collections (it becomes entry.slug from
 // the filename or the frontmatter slug). It cannot also be a schema field.
 const locations = defineCollection({

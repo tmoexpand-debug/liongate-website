@@ -279,6 +279,21 @@ export const cities: City[] = [
     ],
   },
   {
+    slug: 'sherman-oaks',
+    name: 'Sherman Oaks',
+    intro: [
+      'Sherman Oaks sits in the San Fernando Valley, with hillside streets south of Ventura Boulevard and flatter lots toward the 101. Roof rats, garage spiders, and ants on irrigated yards are the patterns that change with that slope.',
+      'Lion Gate serves Sherman Oaks houses and multi-unit buildings, from the hills toward the Santa Monica Mountains down to the Ventura and Van Nuys Boulevard corridors.',
+    ],
+    areas: ['South of Ventura Boulevard', 'Sherman Oaks hills', 'Longridge Estates', 'Ventura Boulevard corridor', 'Van Nuys Boulevard corridor', 'Near the 101', 'Near the 405'],
+    pests: [
+      { name: 'Roof rats', note: 'Citrus, palms, and hillside plantings can put a limb or a vine on the roof.' },
+      { name: 'House mice', note: 'Garages and stored boxes are common places to find mouse sign.' },
+      { name: 'Argentine ants', note: 'Hot Valley summers and irrigated yards send trails toward water indoors.' },
+      { name: 'Black widow spiders', note: 'Garages, decks, and stored items give them cover on both the hills and the flats.' },
+    ],
+  },
+  {
     slug: 'san-fernando-valley',
     name: 'San Fernando Valley',
     shortName: 'the Valley',
@@ -297,7 +312,7 @@ export const cities: City[] = [
 ];
 
 // Long-form pages in src/content/locations/ render at /pest-control/[city]/.
-const locationSlugs = new Set(['burbank', 'glendale', 'pasadena']);
+const locationSlugs = new Set(['burbank', 'glendale', 'pasadena', 'sherman-oaks']);
 
 export const cityHref = (c: City) =>
   locationSlugs.has(c.slug) ? `/pest-control/${c.slug}/` : `/service-areas/${c.slug}/`;
